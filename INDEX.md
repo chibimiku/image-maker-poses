@@ -10,7 +10,11 @@
 - **Nano Banana 3 失败 / 被拦截 / 质量不达标时，再用 Seedream 兜底**（`doubao-seedream-5-5-261028`，2304×1536）：实测 `prompts/` 原始措辞 + `style_ref.png` 3/3 一次通过。
 - GPT **不作首选**：跪姿主题三次均被 `moderation_blocked` 拦截，且 depth 偏「泥塑 3D 渲染」。
 - 生成流程：每个主题一次生成 4 列 × 2 行拼版（上排 4 个线稿姿势 + 下排 4 张对应 depth）→ 用 `split_sheets.py` **内容感知裁切**（按真实面板定位，去掉白边/描边；depth 四边必须是深色背景）→ 上排进 `image/`（900×1200 PNG）、下排进 `depth/`（900×1200 WebP）→ 写 `catalog.json`。详见 `reports/20261220-api-test/REPORT.md`。
-- **采用口径**：正式库 `imprisonment/` 只保留 Nano Banana 3 的 12 对；GPT / Seedream 的测试候选在 `废稿/imprisonment/`（已 gitignore，不进仓库）。
+- **采用口径**：正式库 `imprisonment/` 共 52 对——Nano Banana 3 28 对（原有 3 主题 12 + `beam_restraint` + `post_restraint` + `inverted_suspension` + `neck_collar`），Seedream 24 对（`cell_floor`/`interrogation_chair`/`torture_rack`/`pillory`/`stocks`/`wall_hands_up`，均为 Nano 被 451 拦截后的兜底）。未采用候选（GPT 8 + 旧 Seedream 12）在 `废稿/imprisonment/`（已 gitignore，不进仓库）。
+- 2026-12-20 第一批扩充（4 主题）：`cell_floor` 牢房・地面束缚、`interrogation_chair` 审讯・椅铐、`beam_restraint` 拷问・悬梁、`torture_rack` 拷问・刑架；Nano 只通过 `beam_restraint`，其余 3 个 Seedream 兜底。
+- 2026-12-20 第二批扩充（4 主题）：`pillory` 刑具・颈手枷、`post_restraint` 刑具・立柱束缚、`stocks` 刑具・足枷、`inverted_suspension` 拷问・倒吊；Nano 通过 `post_restraint`/`inverted_suspension`，`pillory`/`stocks` Seedream 兜底。
+- 2026-12-20 追加：`wall_hands_up` 墙铐・双手上举（单纯双手上举铐在墙上、无脚镣，4 姿态）；Nano 451 拦截 → Seedream 兜底 4 对。
+- 2026-12-20 再追加：`neck_collar` 颈圈・锁墙（铁颈圈链锁墙、双手自由不戴铐，4 姿态）；Nano Banana 3 直接通过。
 
 ## 目录结构
 
@@ -29,7 +33,25 @@
 
 | 分类目录 | 分类索引文件 | 内容 | 条目数 |
 | --- | --- | --- | --- |
-| `imprisonment/` | [`imprisonment/catalog.json`](imprisonment/catalog.json) | 被囚禁、戴镣铐的白模姿势参考（3 个主题 × 4 个姿态，采用 Nano Banana 3） | 12 |
+| `imprisonment/` | [`imprisonment/catalog.json`](imprisonment/catalog.json) | 被囚禁 / 审讯 / 拷问的白模姿势参考（13 个主题 × 4 个姿态） | 52（Nano Banana 3 28 + Seedream 24） |
+
+### 主题一览
+
+| 分类 | 主题 key | 条目 | 采用来源 |
+| --- | --- | --- | --- |
+| 站立・墙铐 | `wall_restraint` | 4 | Nano Banana 3 |
+| 跪姿・地铐 | `kneeling_restraint` | 4 | Nano Banana 3 |
+| 悬吊・吊铐 | `suspended_restraint` | 4 | Nano Banana 3 |
+| 牢房・地面束缚 | `cell_floor` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 审讯・椅铐 | `interrogation_chair` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 拷问・悬梁 | `beam_restraint` | 4 | Nano Banana 3 |
+| 拷问・刑架 | `torture_rack` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 刑具・颈手枷 | `pillory` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 刑具・立柱束缚 | `post_restraint` | 4 | Nano Banana 3 |
+| 刑具・足枷 | `stocks` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 拷问・倒吊 | `inverted_suspension` | 4 | Nano Banana 3 |
+| 墙铐・双手上举 | `wall_hands_up` | 4 | Seedream（Nano 451 拦截，兜底） |
+| 颈圈・锁墙 | `neck_collar` | 4 | Nano Banana 3 |
 
 ## 条目字段
 
@@ -47,7 +69,7 @@
 | `原图` | 白模线稿相对路径：`image/<id>.png` |
 | `深度图` | 深度图相对路径：`depth/<id>.webp` |
 | `检索` | 拼接的检索文本 |
-| `来源` | 生成接口（正式库当前均为 `Nano Banana 3`；`废稿/` 里为 `GPT` / `Seedream`） |
+| `来源` | 生成接口（正式库为 `Nano Banana 3` 或兜底的 `Seedream`；`废稿/` 里为 `GPT` / `Seedream`） |
 | `生成日期` | `2026-12-20` |
 
 ## 快速用法（示例）
