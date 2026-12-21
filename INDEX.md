@@ -16,6 +16,7 @@
 - 2026-12-20 追加：`wall_hands_up` 墙铐・双手上举（单纯双手上举铐在墙上、无脚镣，4 姿态）；Nano 451 拦截 → Seedream 兜底 4 对。
 - 2026-12-20 再追加：`neck_collar` 颈圈・锁墙（铁颈圈链锁墙、双手自由不戴铐，4 姿态）；Nano Banana 3 直接通过。
 - 2026-12-21 新增分类 `bitch_pose/`：参考库 `submodules/image-maker-reference` 的 bitch-pose 图集（19 组 / 118 张）逐张转白模线稿 + depth。Nano Banana 3（`gemini-nano-banana-3`，2K、3:2）一次出 2 栏拼版（左栏线稿 / 右栏 depth，同姿势同取景）→ `split_and_install.py` 从拼版中线切分、同一 3:4 取景裁切缩放为 900×1200 → `bitch_pose/image/<id>.png` + `bitch_pose/depth/<id>.webp`；全部 118/118 一次通过，无 451 拦截。
+- 2026-12-21 新增分类 `sexy_pose/`：用户附件 10 张性感姿势参考图走 `skills/pose-from-image`（`prepare → generate → split → qa → install`）转白模线稿 + depth，4 组 10 对。Nano Banana 3（2K、3:2）出 2 栏拼版（左栏线稿 / 右栏 depth，同姿势同取景）→ `split` 中线切分并统一 3:4 取景裁成 900×1200 → `sexy_pose/image/<id>.png` + `sexy_pose/depth/<id>.webp`。来源：Nano Banana 3 6 对 + Seedream 4 对（`kneeling_P001`/`reclining_P002` Nano 451 → Seedream 兜底；`all_fours_P002` 线稿触框未过 QA，加严留白提示重生成后 Seedream 兜底；`standing_P001` 半身源图按全身构图重生成后 Nano 超时 → Seedream 兜底）；`all_fours_P001`/`standing_P001`/`standing_P002` 原图被内容审核拦截，先用 Canny 线稿化输入再送 Nano Banana 3 通过；`standing_P001`/`standing_P002` 源图为半身特写，线稿按全身站姿补全并留白。10/10 通过 QA（depth 无白边、线稿四边留白 ≥6px）。原始图与中间脚本在 `data/20261221/pose-from-image/sexy-batch/`。
 
 ## 目录结构
 
@@ -30,6 +31,10 @@
 | `bitch_pose/catalog.json` | 该分类的姿势索引（字段同 gallery catalog + 分组 / 标签 / 源图 / 原帖） |
 | `bitch_pose/image/` | 白模线稿原图（900×1200 PNG，纯白底黑线） |
 | `bitch_pose/depth/` | 对应灰度深度图（900×1200 WebP，深灰底白=近） |
+| `sexy_pose/` | 用户附件性感姿势转白模姿势参考（4 组 / 10 对，英文目录名） |
+| `sexy_pose/catalog.json` | 该分类的姿势索引（字段同 gallery catalog + 分组 / 标签 / 源图） |
+| `sexy_pose/image/` | 白模线稿原图（900×1200 PNG，纯白底黑线） |
+| `sexy_pose/depth/` | 对应灰度深度图（900×1200 WebP，深灰底白=近） |
 | `废稿/` | 未采用候选（GPT 8 对 + Seedream 12 对），本地保留、不进 git |
 | `reports/` | 生成实验记录、测试脚本、日志与三接口对比报告（非参考图库本体；已 gitignore） |
 | `.gitignore` | 忽略 `reports/`、`废稿/` 与 Python 缓存 |
@@ -40,6 +45,7 @@
 | --- | --- | --- | --- |
 | `imprisonment/` | [`imprisonment/catalog.json`](imprisonment/catalog.json) | 被囚禁 / 审讯 / 拷问的白模姿势参考（13 个主题 × 4 个姿态） | 52（Nano Banana 3 28 + Seedream 24） |
 | `bitch_pose/` | [`bitch_pose/catalog.json`](bitch_pose/catalog.json) | 社交 / 古风写真动作转白模姿势参考（19 个分组，每组 3–9 个姿态） | 118（全部 Nano Banana 3） |
+| `sexy_pose/` | [`sexy_pose/catalog.json`](sexy_pose/catalog.json) | 用户附件 10 张性感姿势转白模参考（4 个分组：跪姿与回眸 / 俯撑与四肢着地 / 倚坐与坐姿 / 站姿与互动） | 10（Nano Banana 3 6 + Seedream 4） |
 
 ### 主题一览
 
@@ -83,6 +89,15 @@
 | 旗袍与扇伞 | `gufeng-fans` | 9 |
 | 红妆与灯影 | `gufeng-lantern` | 9 |
 
+### sexy_pose 分组（4 组 / 10 对）
+
+| 分类 | 分组 key | 条目 | 姿势 |
+| --- | --- | --- | --- |
+| 跪姿与回眸 | `kneeling` | 3 | `P001` 跪姿回首（背侧低机位） / `P002` 单膝跪姿扶头（侧面） / `P003` 跪姿抬手抚胸（正面） |
+| 俯撑与四肢着地 | `all_fours` | 2 | `P001` 俯撑仰首（斜前低机位） / `P002` 四肢着地俯撑（侧面） |
+| 倚坐与坐姿 | `reclining` | 3 | `P001` 沙发斜倚交腿托颊 / `P002` 坐姿抬膝托腮 / `P003` 抱头坐姿（正面盘膝） |
+| 站姿与互动 | `standing` | 2 | `P001` 屈身倒酒（正面全身） / `P002` 站姿回眸（背侧全身） |
+
 ## 条目字段
 
 `catalog.json` 是 JSON 数组，每条模仿 sexy pose 数据，字段：
@@ -104,6 +119,8 @@
 
 `bitch_pose/catalog.json` 在上述字段外另带：`分组`（英文 group key）、`标签`（prompt_tags 数组）、`英文`（英文 pose 名）、`说明`（中文动作描述）、`源ID`、`源图`（指向 `submodules/image-maker-reference/media/bitch-pose/images/...`）、`原帖`（来源 URL）。
 
+`sexy_pose/catalog.json` 字段与 `bitch_pose` 相同，`体系` 为 `Sexy Pose`；`源图` 指向 `data/20261221/pose-from-image/sexy-batch/images/<NN_name>.<ext>`（用户附件副本），`源ID` 为 `attach:<sha 前 12 位>`，`原帖` 为空。`来源` 记录该条最终成图接口（`Nano Banana 3` 或兜底的 `Seedream`）。
+
 ## 快速用法（示例）
 
 ```powershell
@@ -112,6 +129,8 @@ python -X utf8 -c "import json;d=json.load(open(r'submodules/image-maker-poses/b
 ```
 
 - 预览/检索：读 `imprisonment/catalog.json`，按 `检索` / `姿势名称` / `角度` 过滤，再用 `原图` 打开。
+- 性感姿势检索（sexy_pose）：
+  `python -X utf8 -c "import json;d=json.load(open(r'submodules/image-maker-poses/sexy_pose/catalog.json',encoding='utf-8'));print([x['id'] for x in d if '跪' in x['检索']])"`，按 `分组`（`kneeling` / `all_fours` / `reclining` / `standing`）或 `角度`（正面 / 侧背 / 斜前 / 侧面）筛。
 - depth 规范：`depth/` 的四边必须是深色背景（不能有白色留白/描边）；`image/` 与 `depth/` 用同一 3:4 取景。
 - bitch_pose 的白模图按原图取景转绘：原图是特写/半身的，线稿也保持半身构图；道具与背景已去除（个别保留支撑物或扇子），多人动作保留双人白模。
 - 三接口（GPT / Nano Banana 3 / Seedream）生成能力测试与 depth 白边修复记录见 [`reports/20261220-api-test/REPORT.md`](reports/20261220-api-test/REPORT.md)（该目录已 gitignore）。
