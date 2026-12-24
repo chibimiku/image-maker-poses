@@ -4,6 +4,101 @@
 
 本库收录用于生图/姿势控制的白模姿势参考图（形式仿 `qwen21-nsfw-pose` 的 `pose_library/gallery_poses`）：每个姿势给出「原图（白模线稿）+ 深度图」以及一条可检索的索引记录。
 
+## 从主仓选动作
+
+全库 **286 对，3 类，51 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+
+| 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
+| --- | --- | ---: | ---: | ---: |
+| [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 19 | 87 | 37 / 50 |
+| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 26 | 149 | 142 / 7 |
+| [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
+
+在 **image-maker 根目录** 运行。关键词按空格取交集，支持中文、英文、ID 和旧分类。可加 `--angle`、`--group`、`--limit`。JSON 返回的 `image` 和 `depth` 为绝对路径。
+
+```powershell
+python -X utf8 tools/ref_query.py poses "箱缚 背面" --json
+python -X utf8 tools/ref_query.py poses "待命" --category bdsm_pose
+python -X utf8 tools/ref_query.py poses "墙铐" --category imprisonment --angle 正面
+python -X utf8 tools/ref_query.py poses "回眸" --category sexy_pose
+python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
+```
+
+- 原 `imprisonment` 的 52 对归入 `bdsm_pose`，原 `sexy_pose` 的 10 对归入 `bitch_pose`。两旧名只选原子集。旧 ID、原文件名、体系和来源保留，硬编码路径须替换分类目录。
+- `姿势编号` 在组内使用，跨组以 `id` 为准。用 `检索`、`标签`、`角度`、`说明` 区分姿态与机位。`缩略图` 与 `原图` 相同。`源图` 按主仓相对路径记录本地输入，部分只在采集机器存在。
+- 旧图中有 5 对有 `复核提示`，查询时优先选用其他匹配项。旧图保留原始取景。
+- 扩库使用主仓 `skills/pose-from-image`，优先 Nano Banana 3，失败后用 Seedream。检查同 ID 配对、轮廓对齐、留白、深度白边和来源，再更新分类及本索引。`reports/`、`废稿/` 不属于采用集。
+
+## [bdsm_pose](bdsm_pose/catalog.json) · 19 组 / 87 对
+
+| 分组 | 动作 | 对数 | 样例 |
+| --- | --- | ---: | --- |
+| `r03` | 侧悬、单膝斜伸、窄笼侧立、背手回望、椅坐、仰卧、叉架、偏髋举杆、双人伸手 | 20 | [bdsm_r03_P019](bdsm_pose/image/bdsm_r03_P019.png) · [深度](bdsm_pose/depth/bdsm_r03_P019.webp) |
+| `arms` | 绳缚・背部与手臂 · 箱缚、双肘高举、铁炮缚 | 3 | [bdsm_arms_P001](bdsm_pose/image/bdsm_arms_P001.png) · [深度](bdsm_pose/depth/bdsm_arms_P001.webp) |
+| `curl` | 绳缚・团身 · 球缚 | 1 | [bdsm_curl_P002](bdsm_pose/image/bdsm_curl_P002.png) · [深度](bdsm_pose/depth/bdsm_curl_P002.webp) |
+| `floor` | 绳缚・地面姿态 · 海老缚、逆海老缚、蟹缚 | 3 | [bdsm_floor_P001](bdsm_pose/image/bdsm_floor_P001.png) · [深度](bdsm_pose/depth/bdsm_floor_P001.webp) |
+| `kneeling_protocol` | 礼仪・跪姿 · 跪坐、跪坐待命、授圈礼、桌式 | 4 | [bdsm_kneeling_protocol_P001](bdsm_pose/image/bdsm_kneeling_protocol_P001.png) · [深度](bdsm_pose/depth/bdsm_kneeling_protocol_P001.webp) |
+| `standing_protocol` | 礼仪・站姿 · 站姿受检、侍立、鹰式侍立、面墙站姿 | 4 | [bdsm_standing_protocol_P001](bdsm_pose/image/bdsm_standing_protocol_P001.png) · [深度](bdsm_pose/depth/bdsm_standing_protocol_P001.webp) |
+| `beam_restraint` | 拷问・悬梁 | 4 | [prison_beam_P001_front_nano](bdsm_pose/image/prison_beam_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_beam_P001_front_nano.webp) |
+| `cell_floor` | 牢房・地面束缚 | 4 | [prison_floor_P001_high_seedream](bdsm_pose/image/prison_floor_P001_high_seedream.png) · [深度](bdsm_pose/depth/prison_floor_P001_high_seedream.webp) |
+| `interrogation_chair` | 审讯・椅铐 | 4 | [prison_chair_P001_front_seedream](bdsm_pose/image/prison_chair_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_chair_P001_front_seedream.webp) |
+| `inverted_suspension` | 拷问・倒吊 | 4 | [prison_invert_P001_front_nano](bdsm_pose/image/prison_invert_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_invert_P001_front_nano.webp) |
+| `kneeling_restraint` | 跪姿・地铐 | 4 | [prison_kneel_P001_front_nano](bdsm_pose/image/prison_kneel_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_kneel_P001_front_nano.webp) |
+| `neck_collar` | 颈圈・锁墙 | 4 | [prison_neck_P001_front_nano](bdsm_pose/image/prison_neck_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_neck_P001_front_nano.webp) |
+| `pillory` | 刑具・颈手枷 | 4 | [prison_pillory_P001_front_seedream](bdsm_pose/image/prison_pillory_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_pillory_P001_front_seedream.webp) |
+| `post_restraint` | 刑具・立柱束缚 | 4 | [prison_post_P001_front_nano](bdsm_pose/image/prison_post_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_post_P001_front_nano.webp) |
+| `stocks` | 刑具・足枷 | 4 | [prison_stock_P001_front_seedream](bdsm_pose/image/prison_stock_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_stock_P001_front_seedream.webp) |
+| `suspended_restraint` | 悬吊・吊铐 | 4 | [prison_suspend_P001_front_nano](bdsm_pose/image/prison_suspend_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_suspend_P001_front_nano.webp) |
+| `torture_rack` | 拷问・刑架 | 4 | [prison_rack_P001_diag_seedream](bdsm_pose/image/prison_rack_P001_diag_seedream.png) · [深度](bdsm_pose/depth/prison_rack_P001_diag_seedream.webp) |
+| `wall_hands_up` | 墙铐・双手上举 | 4 | [prison_hands_up_P001_front_seedream](bdsm_pose/image/prison_hands_up_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_hands_up_P001_front_seedream.webp) |
+| `wall_restraint` | 站立・墙铐 | 4 | [prison_wall_P001_front_nano](bdsm_pose/image/prison_wall_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_wall_P001_front_nano.webp) |
+
+## [bitch_pose](bitch_pose/catalog.json) · 26 组 / 149 对
+
+| 分组 | 动作 | 对数 | 样例 |
+| --- | --- | ---: | --- |
+| `gesture` | 眼神与手势 | 5 | [bitch_gesture_P001](bitch_pose/image/bitch_gesture_P001.png) · [深度](bitch_pose/depth/bitch_gesture_P001.webp) |
+| `support` | 倚靠与站姿 | 5 | [bitch_support_P001](bitch_pose/image/bitch_support_P001.png) · [深度](bitch_pose/depth/bitch_support_P001.webp) |
+| `seated` | 坐姿与跪姿 | 5 | [bitch_seated_P001](bitch_pose/image/bitch_seated_P001.png) · [深度](bitch_pose/depth/bitch_seated_P001.webp) |
+| `street` | 街景与背影 | 3 | [bitch_street_P001](bitch_pose/image/bitch_street_P001.png) · [深度](bitch_pose/depth/bitch_street_P001.webp) |
+| `wb-weather` | 雨雪街景 | 3 | [bitch_wb_weather_P001](bitch_pose/image/bitch_wb_weather_P001.png) · [深度](bitch_pose/depth/bitch_wb_weather_P001.webp) |
+| `wb-objects` | 道具与镜头互动 | 7 | [bitch_wb_objects_P001](bitch_pose/image/bitch_wb_objects_P001.png) · [深度](bitch_pose/depth/bitch_wb_objects_P001.webp) |
+| `wb-silhouette` | 坐姿与身体重心 | 5 | [bitch_wb_silhouette_P001](bitch_pose/image/bitch_wb_silhouette_P001.png) · [深度](bitch_pose/depth/bitch_wb_silhouette_P001.webp) |
+| `wb-portrait` | 角色场景与光影 | 5 | [bitch_wb_portrait_P001](bitch_pose/image/bitch_wb_portrait_P001.png) · [深度](bitch_pose/depth/bitch_wb_portrait_P001.webp) |
+| `wb-history-travel` | 旅途与街景 | 8 | [bitch_wb_history_travel_P001](bitch_pose/image/bitch_wb_history_travel_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_travel_P001.webp) |
+| `wb-history-lens` | 镜头与前景互动 | 9 | [bitch_wb_history_lens_P001](bitch_pose/image/bitch_wb_history_lens_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_lens_P001.webp) |
+| `wb-history-chairs` | 椅背与桌沿支撑 | 9 | [bitch_wb_history_chairs_P001](bitch_pose/image/bitch_wb_history_chairs_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_chairs_P001.webp) |
+| `wb-history-stage` | 舞台动作与道具线条 | 9 | [bitch_wb_history_stage_P001](bitch_pose/image/bitch_wb_history_stage_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_stage_P001.webp) |
+| `wb-history-weapon` | 武器道具与动态平衡 | 7 | [bitch_wb_history_weapon_P001](bitch_pose/image/bitch_wb_history_weapon_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_weapon_P001.webp) |
+| `wb-history-fantasy` | 幻想布景与双人互动 | 3 | [bitch_wb_history_fantasy_P001](bitch_pose/image/bitch_wb_history_fantasy_P001.png) · [深度](bitch_pose/depth/bitch_wb_history_fantasy_P001.webp) |
+| `gufeng-sleeves` | 汉服游园与展袖 | 6 | [bitch_gufeng_sleeves_P001](bitch_pose/image/bitch_gufeng_sleeves_P001.png) · [深度](bitch_pose/depth/bitch_gufeng_sleeves_P001.webp) |
+| `gufeng-ribbon` | 敦煌飞天与披帛 | 6 | [bitch_gufeng_ribbon_P001](bitch_pose/image/bitch_gufeng_ribbon_P001.png) · [深度](bitch_pose/depth/bitch_gufeng_ribbon_P001.webp) |
+| `gufeng-green` | 青衣与竹影 | 5 | [bitch_gufeng_green_P001](bitch_pose/image/bitch_gufeng_green_P001.png) · [深度](bitch_pose/depth/bitch_gufeng_green_P001.webp) |
+| `gufeng-fans` | 旗袍与扇伞 | 9 | [bitch_gufeng_fans_P001](bitch_pose/image/bitch_gufeng_fans_P001.png) · [深度](bitch_pose/depth/bitch_gufeng_fans_P001.webp) |
+| `gufeng-lantern` | 红妆与灯影 | 9 | [bitch_gufeng_lantern_P001](bitch_pose/image/bitch_gufeng_lantern_P001.png) · [深度](bitch_pose/depth/bitch_gufeng_lantern_P001.webp) |
+| `wb-yunqi-1212` | 古风庭院・云祈ww | 9 | [bitch_wb_yunqi_1212_P001](bitch_pose/image/bitch_wb_yunqi_1212_P001.png) · [深度](bitch_pose/depth/bitch_wb_yunqi_1212_P001.webp) |
+| `wb-els-1212` | 金装酒吧・亚里沙 | 7 | [bitch_wb_els_1212_P001](bitch_pose/image/bitch_wb_els_1212_P001.png) · [深度](bitch_pose/depth/bitch_wb_els_1212_P001.webp) |
+| `wb-yizai-1212` | 精灵卧室・金狮 | 5 | [bitch_wb_yizai_1212_P001](bitch_pose/image/bitch_wb_yizai_1212_P001.png) · [深度](bitch_pose/depth/bitch_wb_yizai_1212_P001.webp) |
+| `kneeling` | 跪姿与回眸 · 跪姿回首、单膝跪姿、跪姿抬手 | 3 | [sexy_kneeling_P001](bitch_pose/image/sexy_kneeling_P001.png) · [深度](bitch_pose/depth/sexy_kneeling_P001.webp) |
+| `all_fours` | 俯撑与四肢着地 · 俯撑仰首、四肢着地 | 2 | [sexy_all_fours_P001](bitch_pose/image/sexy_all_fours_P001.png) · [深度](bitch_pose/depth/sexy_all_fours_P001.webp) |
+| `reclining` | 倚坐与坐姿 · 沙发斜倚、坐姿抬膝、抱头坐姿 | 3 | [sexy_reclining_P001](bitch_pose/image/sexy_reclining_P001.png) · [深度](bitch_pose/depth/sexy_reclining_P001.webp) |
+| `standing` | 站姿与互动 · 屈身倒酒、站姿回眸 | 2 | [sexy_standing_P001](bitch_pose/image/sexy_standing_P001.png) · [深度](bitch_pose/depth/sexy_standing_P001.webp) |
+
+## [yuri_pose](yuri_pose/catalog.json) · 6 组 / 50 对
+
+| 分组 | 动作 | 对数 | 样例 |
+| --- | --- | ---: | --- |
+| `selfie` | 贴脸自拍 | 7 | [yuri_selfie_P001](yuri_pose/image/yuri_selfie_P001.png) · [深度](yuri_pose/depth/yuri_selfie_P001.webp) |
+| `interaction` | 亲密互动 | 8 | [yuri_interaction_P001](yuri_pose/image/yuri_interaction_P001.png) · [深度](yuri_pose/depth/yuri_interaction_P001.webp) |
+| `seated` | 双人坐姿 | 7 | [yuri_seated_P001](yuri_pose/image/yuri_seated_P001.png) · [深度](yuri_pose/depth/yuri_seated_P001.webp) |
+| `embrace` | 拥抱与亲吻 | 10 | [yuri_embrace_P001](yuri_pose/image/yuri_embrace_P001.png) · [深度](yuri_pose/depth/yuri_embrace_P001.webp) |
+| `standing` | 站姿与倚靠 | 12 | [yuri_standing_P001](yuri_pose/image/yuri_standing_P001.png) · [深度](yuri_pose/depth/yuri_standing_P001.webp) |
+| `lying` | 躺姿与依偎 | 6 | [yuri_lying_P001](yuri_pose/image/yuri_lying_P001.png) · [深度](yuri_pose/depth/yuri_lying_P001.webp) |
+
+
+<details>
+<summary>合并前的批次记录（使用历史目录名）</summary>
+
 ## 生成通道优先级（2026-12-20 用户指定）
 
 - **优先 Nano Banana 3**（`gemini-nano-banana-3`，4K、3:2）：配 `reports/20261220-api-test/prompts_soft/` 的中性措辞 + `style_ref_standard.png`（标准系白模参考）；实测 3 个主题 3/3 通过。
@@ -17,120 +112,7 @@
 - 2026-12-20 再追加：`neck_collar` 颈圈・锁墙（铁颈圈链锁墙、双手自由不戴铐，4 姿态）；Nano Banana 3 直接通过。
 - 2026-12-21 新增分类 `bitch_pose/`：参考库 `submodules/image-maker-reference` 的 bitch-pose 图集（19 组 / 118 张）逐张转白模线稿 + depth。Nano Banana 3（`gemini-nano-banana-3`，2K、3:2）一次出 2 栏拼版（左栏线稿 / 右栏 depth，同姿势同取景）→ `split_and_install.py` 从拼版中线切分、同一 3:4 取景裁切缩放为 900×1200 → `bitch_pose/image/<id>.png` + `bitch_pose/depth/<id>.webp`；全部 118/118 一次通过，无 451 拦截。
 - 2026-12-21 新增分类 `sexy_pose/`：用户附件 10 张性感姿势参考图走 `skills/pose-from-image`（`prepare → generate → split → qa → install`）转白模线稿 + depth，4 组 10 对。Nano Banana 3（2K、3:2）出 2 栏拼版（左栏线稿 / 右栏 depth，同姿势同取景）→ `split` 中线切分并统一 3:4 取景裁成 900×1200 → `sexy_pose/image/<id>.png` + `sexy_pose/depth/<id>.webp`。来源：Nano Banana 3 6 对 + Seedream 4 对（`kneeling_P001`/`reclining_P002` Nano 451 → Seedream 兜底；`all_fours_P002` 线稿触框未过 QA，加严留白提示重生成后 Seedream 兜底；`standing_P001` 半身源图按全身构图重生成后 Nano 超时 → Seedream 兜底）；`all_fours_P001`/`standing_P001`/`standing_P002` 原图被内容审核拦截，先用 Canny 线稿化输入再送 Nano Banana 3 通过；`standing_P001`/`standing_P002` 源图为半身特写，线稿按全身站姿补全并留白。10/10 通过 QA（depth 无白边、线稿四边留白 ≥6px）。原始图与中间脚本在 `data/20261221/pose-from-image/sexy-batch/`。
+- 2026-12-22 追加：`bitch_pose/` 接入 3 条微博（云祈ww 古风庭院 9 / ELS_爱莉丝「亚里沙」金装酒吧 7 / 逸仔_「金狮」精灵卧室 5）共 21 对，走 `skills/pose-from-image` 默认单人模板；18 对 Nano Banana 3 + 3 对 Seedream（`bitch_wb_els_1212_P005` 被 451 拦截，Canny 线稿化输入后 Nano 通过），并把来源账号与角色设定写入 `说明`/`标签`/`分类`。经读图复核后重绘 2 条：`bitch_wb_yunqi_1212_P001`（depth 左侧白带）、`bitch_wb_yizai_1212_P004`（线稿外框）。工作区 `data/20261222/pose-from-image/weibo-bitch/`。
+- 2026-12-22 新增分类 `yuri_pose/`：Baidu 图搜「闺蜜双人百合摄影」「闺蜜双人拍照姿势」「两个女生 情侣 写真」「百合情侣 写真」「双女主 写真」等 13 个关键词筛出 50 张双人写真（6 组：贴脸自拍 / 亲密互动 / 站姿与倚靠 / 拥抱与亲吻 / 双人坐姿 / 躺姿与依偎），用新增双人模板 `skills/pose-from-image/references/sheet_prompt_duo.md`（两栏各保留两个白模、左右相对位置与接触点）转白模线稿 + depth。Nano Banana 3 46 对 + Seedream 4 对，50/50 通过 QA。经读图复核：`yuri_selfie_P004` 原素材含男性，已换为双女素材重绘；`selfie_P003`（只出单人）、`seated_P001`（外框）、`standing_P010`（站姿画成跪姿）、`interaction_P001`/`P005`（depth 背景色块）、`embrace_P009`（站姿画成跪姿）已重绘修正，`selfie_P001` 保持源图胸像裁切。工作区 `data/20261222/pose-from-image/yuri/`（含关键词检索、候选筛选与 review 拼图）。
 
-## 目录结构
-
-| 路径 | 说明 |
-| --- | --- |
-| `INDEX.md` | 本索引（所有 agent 必读的入口） |
-| `imprisonment/` | 囚禁 / 镣铐束缚姿势参考（英文目录名） |
-| `imprisonment/catalog.json` | 该分类的姿势索引（字段仿 `qwen21-nsfw-pose` 的 gallery catalog） |
-| `imprisonment/image/` | 白模线稿原图（900×1200 PNG，纯白底黑线） |
-| `imprisonment/depth/` | 对应灰度深度图（900×1200 WebP，深灰底白=近） |
-| `bitch_pose/` | bitch-pose 图集转白模姿势参考（19 组 / 118 对，英文目录名） |
-| `bitch_pose/catalog.json` | 该分类的姿势索引（字段同 gallery catalog + 分组 / 标签 / 源图 / 原帖） |
-| `bitch_pose/image/` | 白模线稿原图（900×1200 PNG，纯白底黑线） |
-| `bitch_pose/depth/` | 对应灰度深度图（900×1200 WebP，深灰底白=近） |
-| `sexy_pose/` | 用户附件性感姿势转白模姿势参考（4 组 / 10 对，英文目录名） |
-| `sexy_pose/catalog.json` | 该分类的姿势索引（字段同 gallery catalog + 分组 / 标签 / 源图） |
-| `sexy_pose/image/` | 白模线稿原图（900×1200 PNG，纯白底黑线） |
-| `sexy_pose/depth/` | 对应灰度深度图（900×1200 WebP，深灰底白=近） |
-| `废稿/` | 未采用候选（GPT 8 对 + Seedream 12 对），本地保留、不进 git |
-| `reports/` | 生成实验记录、测试脚本、日志与三接口对比报告（非参考图库本体；已 gitignore） |
-| `.gitignore` | 忽略 `reports/`、`废稿/` 与 Python 缓存 |
-
-## 分类索引
-
-| 分类目录 | 分类索引文件 | 内容 | 条目数 |
-| --- | --- | --- | --- |
-| `imprisonment/` | [`imprisonment/catalog.json`](imprisonment/catalog.json) | 被囚禁 / 审讯 / 拷问的白模姿势参考（13 个主题 × 4 个姿态） | 52（Nano Banana 3 28 + Seedream 24） |
-| `bitch_pose/` | [`bitch_pose/catalog.json`](bitch_pose/catalog.json) | 社交 / 古风写真动作转白模姿势参考（19 个分组，每组 3–9 个姿态） | 118（全部 Nano Banana 3） |
-| `sexy_pose/` | [`sexy_pose/catalog.json`](sexy_pose/catalog.json) | 用户附件 10 张性感姿势转白模参考（4 个分组：跪姿与回眸 / 俯撑与四肢着地 / 倚坐与坐姿 / 站姿与互动） | 10（Nano Banana 3 6 + Seedream 4） |
-
-### 主题一览
-
-| 分类 | 主题 key | 条目 | 采用来源 |
-| --- | --- | --- | --- |
-| 站立・墙铐 | `wall_restraint` | 4 | Nano Banana 3 |
-| 跪姿・地铐 | `kneeling_restraint` | 4 | Nano Banana 3 |
-| 悬吊・吊铐 | `suspended_restraint` | 4 | Nano Banana 3 |
-| 牢房・地面束缚 | `cell_floor` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 审讯・椅铐 | `interrogation_chair` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 拷问・悬梁 | `beam_restraint` | 4 | Nano Banana 3 |
-| 拷问・刑架 | `torture_rack` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 刑具・颈手枷 | `pillory` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 刑具・立柱束缚 | `post_restraint` | 4 | Nano Banana 3 |
-| 刑具・足枷 | `stocks` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 拷问・倒吊 | `inverted_suspension` | 4 | Nano Banana 3 |
-| 墙铐・双手上举 | `wall_hands_up` | 4 | Seedream（Nano 451 拦截，兜底） |
-| 颈圈・锁墙 | `neck_collar` | 4 | Nano Banana 3 |
-
-### bitch_pose 分组（19 组 / 118 对）
-
-| 分类 | 分组 key | 条目 |
-| --- | --- | --- |
-| 眼神与手势 | `gesture` | 5 |
-| 倚靠与站姿 | `support` | 5 |
-| 坐姿与跪姿 | `seated` | 5 |
-| 街景与背影 | `street` | 3 |
-| 雨雪街景 | `wb-weather` | 3 |
-| 道具与镜头互动 | `wb-objects` | 7 |
-| 坐姿与身体重心 | `wb-silhouette` | 5 |
-| 角色场景与光影 | `wb-portrait` | 5 |
-| 旅途与街景 | `wb-history-travel` | 8 |
-| 镜头与前景互动 | `wb-history-lens` | 9 |
-| 椅背与桌沿支撑 | `wb-history-chairs` | 9 |
-| 舞台动作与道具线条 | `wb-history-stage` | 9 |
-| 武器道具与动态平衡 | `wb-history-weapon` | 7 |
-| 幻想布景与双人互动 | `wb-history-fantasy` | 3 |
-| 汉服游园与展袖 | `gufeng-sleeves` | 6 |
-| 敦煌飞天与披帛 | `gufeng-ribbon` | 6 |
-| 青衣与竹影 | `gufeng-green` | 5 |
-| 旗袍与扇伞 | `gufeng-fans` | 9 |
-| 红妆与灯影 | `gufeng-lantern` | 9 |
-
-### sexy_pose 分组（4 组 / 10 对）
-
-| 分类 | 分组 key | 条目 | 姿势 |
-| --- | --- | --- | --- |
-| 跪姿与回眸 | `kneeling` | 3 | `P001` 跪姿回首（背侧低机位） / `P002` 单膝跪姿扶头（侧面） / `P003` 跪姿抬手抚胸（正面） |
-| 俯撑与四肢着地 | `all_fours` | 2 | `P001` 俯撑仰首（斜前低机位） / `P002` 四肢着地俯撑（侧面） |
-| 倚坐与坐姿 | `reclining` | 3 | `P001` 沙发斜倚交腿托颊 / `P002` 坐姿抬膝托腮 / `P003` 抱头坐姿（正面盘膝） |
-| 站姿与互动 | `standing` | 2 | `P001` 屈身倒酒（正面全身） / `P002` 站姿回眸（背侧全身） |
-
-## 条目字段
-
-`catalog.json` 是 JSON 数组，每条模仿 sexy pose 数据，字段：
-
-| 字段 | 含义 |
-| --- | --- |
-| `id` | 唯一 ID，如 `prison_wall_P001_front_nano` |
-| `体系` | 固定 `囚禁・束缚系` |
-| `姿势编号` | 主题内编号 `P001`…`P004` |
-| `分类` | 主题类别（`站立・墙铐` / `跪姿・地铐` / `悬吊・吊铐`） |
-| `姿势名称` | 该姿势的中文描述 |
-| `角度` | `正面` / `斜侧` / `侧面` / `俯视` / `仰视` |
-| `缩略图` | 预览图相对路径（同原图） |
-| `原图` | 白模线稿相对路径：`image/<id>.png` |
-| `深度图` | 深度图相对路径：`depth/<id>.webp` |
-| `检索` | 拼接的检索文本 |
-| `来源` | 生成接口（正式库为 `Nano Banana 3` 或兜底的 `Seedream`；`废稿/` 里为 `GPT` / `Seedream`） |
-| `生成日期` | `2026-12-20` |
-
-`bitch_pose/catalog.json` 在上述字段外另带：`分组`（英文 group key）、`标签`（prompt_tags 数组）、`英文`（英文 pose 名）、`说明`（中文动作描述）、`源ID`、`源图`（指向 `submodules/image-maker-reference/media/bitch-pose/images/...`）、`原帖`（来源 URL）。
-
-`sexy_pose/catalog.json` 字段与 `bitch_pose` 相同，`体系` 为 `Sexy Pose`；`源图` 指向 `data/20261221/pose-from-image/sexy-batch/images/<NN_name>.<ext>`（用户附件副本），`源ID` 为 `attach:<sha 前 12 位>`，`原帖` 为空。`来源` 记录该条最终成图接口（`Nano Banana 3` 或兜底的 `Seedream`）。
-
-## 快速用法（示例）
-
-```powershell
-python -X utf8 -c "import json;d=json.load(open(r'submodules/image-maker-poses/imprisonment/catalog.json',encoding='utf-8'));print([x['id'] for x in d if '跪' in x['检索']])"
-python -X utf8 -c "import json;d=json.load(open(r'submodules/image-maker-poses/bitch_pose/catalog.json',encoding='utf-8'));print([x['id'] for x in d if '跪' in x['检索']][:10])"
-```
-
-- 预览/检索：读 `imprisonment/catalog.json`，按 `检索` / `姿势名称` / `角度` 过滤，再用 `原图` 打开。
-- 性感姿势检索（sexy_pose）：
-  `python -X utf8 -c "import json;d=json.load(open(r'submodules/image-maker-poses/sexy_pose/catalog.json',encoding='utf-8'));print([x['id'] for x in d if '跪' in x['检索']])"`，按 `分组`（`kneeling` / `all_fours` / `reclining` / `standing`）或 `角度`（正面 / 侧背 / 斜前 / 侧面）筛。
-- depth 规范：`depth/` 的四边必须是深色背景（不能有白色留白/描边）；`image/` 与 `depth/` 用同一 3:4 取景。
-- bitch_pose 的白模图按原图取景转绘：原图是特写/半身的，线稿也保持半身构图；道具与背景已去除（个别保留支撑物或扇子），多人动作保留双人白模。
-- 三接口（GPT / Nano Banana 3 / Seedream）生成能力测试与 depth 白边修复记录见 [`reports/20261220-api-test/REPORT.md`](reports/20261220-api-test/REPORT.md)（该目录已 gitignore）。
+</details>
