@@ -6,11 +6,11 @@
 
 ## 从主仓选动作
 
-全库 **286 对，3 类，51 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+全库 **313 对，3 类，52 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
 
 | 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
 | --- | --- | ---: | ---: | ---: |
-| [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 19 | 87 | 37 / 50 |
+| [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 20 | 114 | 44 / 70 |
 | [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 26 | 149 | 142 / 7 |
 | [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
 
@@ -29,10 +29,11 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 - 旧图中有 5 对有 `复核提示`，查询时优先选用其他匹配项。旧图保留原始取景。
 - 扩库使用主仓 `skills/pose-from-image`，优先 Nano Banana 3，失败后用 Seedream。检查同 ID 配对、轮廓对齐、留白、深度白边和来源，再更新分类及本索引。`reports/`、`废稿/` 不属于采用集。
 
-## [bdsm_pose](bdsm_pose/catalog.json) · 19 组 / 87 对
+## [bdsm_pose](bdsm_pose/catalog.json) · 20 组 / 114 对
 
 | 分组 | 动作 | 对数 | 样例 |
 | --- | --- | ---: | --- |
+| `r04` | 双腿外展・横向展开、正面分膝、倒置分腿、侧向伸展 | 27 | [bdsm_r04_P005](bdsm_pose/image/bdsm_r04_P005.png) · [深度](bdsm_pose/depth/bdsm_r04_P005.webp) |
 | `r03` | 侧悬、单膝斜伸、窄笼侧立、背手回望、椅坐、仰卧、叉架、偏髋举杆、双人伸手 | 20 | [bdsm_r03_P019](bdsm_pose/image/bdsm_r03_P019.png) · [深度](bdsm_pose/depth/bdsm_r03_P019.webp) |
 | `arms` | 绳缚・背部与手臂 · 箱缚、双肘高举、铁炮缚 | 3 | [bdsm_arms_P001](bdsm_pose/image/bdsm_arms_P001.png) · [深度](bdsm_pose/depth/bdsm_arms_P001.webp) |
 | `curl` | 绳缚・团身 · 球缚 | 1 | [bdsm_curl_P002](bdsm_pose/image/bdsm_curl_P002.png) · [深度](bdsm_pose/depth/bdsm_curl_P002.webp) |

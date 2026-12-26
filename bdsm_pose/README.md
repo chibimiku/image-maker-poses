@@ -1,6 +1,6 @@
 # BDSM 姿势参考与选图笔记
 
-[总索引](../INDEX.md) · [本类 87 对](catalog.json)
+[总索引](../INDEX.md) · [本类 114 对](catalog.json)
 
 ## 读图时分开判断动作、道具和关系
 
@@ -77,3 +77,41 @@ R03-286 | 直腿俯身双臂后伸 | [Raimond Spekking](<https://commons.wikimed
 R03-374 | 仰卧并足伸直 | [ConnectAsia](<https://commons.wikimedia.org/wiki/File:Duct_Tape_Mummification.jpg>) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 R03-411 | 分腿偏髋高举横杆 | [Raimond Spekking](<https://commons.wikimedia.org/wiki/File:Spreader_bars_and_tackle_(3063).jpg>) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 R03-414 | 站者俯身向坐者伸手 | [Michel van de Wiel from Arnhem, Netherlands](<https://commons.wikimedia.org/wiki/File:Redhead_as_dominant_in_BDSM.jpg>) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+
+## 第四批参考图转绘（R04 双腿外展）
+
+本批 27 对已入库，保留双腿向两侧展开的方向、幅度、屈伸与低机位透视；白模与相对深度图由 Nano Banana 3 与 Seedream 分条转绘，每条的实际来源见 `catalog.json`。转绘统一为无脸白模线稿与灰度深度图，并净化纯白底、清除浅灰生成外框。`R04-005` 的右侧旁观者、`R04-018` 的背景人物和 `R04-024` 的右侧旁观者未进入采用图；`R04-028` 保留头部完整与支撑腿出框，`R04-030` 保留下肢遮挡。
+
+除 `R04-005` 为 CC BY 2.0 外，其余原图许可未核实，按清单标注为“仅供本地查阅”；本批只记录出处，不改变原图授权状态。逐条作者、原帖、许可与转绘方式也保存在 `catalog.json`。
+
+编号 | 动作 | 原图作者与来源 | 许可
+---|---|---|---
+| R04-001 | 双足沿横杆向两端展开 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-002 | 倒置横劈叉 | [未注明](https://www.shibariperth.com/past-workshops) | 未核实，仅供本地查阅 |
+| R04-004 | 仰卧呈X形 | [未注明](https://www.rebornropes.com/pages/copy-of-shibari-positions-explained) | 未核实，仅供本地查阅 |
+| R04-005 | 双腿向镜头两侧伸展 | [Stinkie Pinkie from Ocean Grove . New Jersey, USA](https://commons.wikimedia.org/wiki/File:Fetish_model_in_bondage_cuffs_spreadeagle.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| R04-006 | 仰卧双腿举成宽V形 | [未注明](https://www.shibariunravelled.com/portfolio) | 未核实，仅供本地查阅 |
+| R04-007 | 倒置一腿向侧方横伸 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-008 | 单腿侧伸 | [未注明](https://www.gloria.hr/gl/kultura/vodici/uze-cvorovi-cvijece-ljudsko-tijelo-ili-kamen-neobicna-umjetnicka-djela-ususret-halloweenu-15268894) | 未核实，仅供本地查阅 |
+| R04-009 | 矮凳坐姿 | [未注明](https://www.rebornropes.com/pages/copy-of-shibari-positions-explained) | 未核实，仅供本地查阅 |
+| R04-011 | 一膝低贴地 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-012 | 悬空屈膝 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-013 | 横杆前挺胸分膝 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-014 | 靠柱悬空 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-016 | 头朝下双膝外展 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-017 | 倒悬折髋 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-018 | 倒置一腿竖直 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-019 | 后仰悬空 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-020 | 双人并排倒悬 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-021 | 身体斜横 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-022 | 前腿屈膝 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-023 | 横悬后仰 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-024 | 横悬转腰 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-025 | 俯悬时双腿在髋部向上和向下分开 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-026 | 石拱下横悬 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-027 | 树下低位横悬 | [未注明](https://www.shibariunravelled.com/portfolio) | 未核实，仅供本地查阅 |
+| R04-028 | 单腿向侧上方高抬 | [未注明](https://shibari-artist.com/portfolio-shibari/) | 未核实，仅供本地查阅 |
+| R04-029 | 单足站立 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+| R04-030 | 背靠立柱悬空 | [未注明](https://wolfrope.de/en/gallery/) | 未核实，仅供本地查阅 |
+
+`R04-003`、`R04-010`、`R04-015` 未入库：`R04-003`、`R04-015` 被 Nano Banana 3 内容审核拦截，`R04-010` 的 Nano Banana 3 与 Seedream 均未通过；均保留本地原图与复核记录。详细记录见主仓 `data/20261226/pose-from-image/bdsm-r04/review.json`。
