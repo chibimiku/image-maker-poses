@@ -6,14 +6,14 @@
 
 ## 从主仓选动作
 
-全库 **361 对，4 类，58 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+全库 **434 对，4 类，59 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
 
 | 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
 | --- | --- | ---: | ---: | ---: |
 | [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 20 | 114 | 44 / 70 |
 | [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 27 | 156 | 149 / 7 |
 | [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
-| [ballet_pose](ballet_pose/catalog.json) | 芭蕾训练、舞台足尖与双人托举 · [术语与素材出处](ballet_pose/README.md) | 5 | 41 | 41 / 0 |
+| [ballet_pose](ballet_pose/catalog.json) | 芭蕾训练、舞台足尖与双人托举、公开授权参考包 BP · [术语与素材出处](ballet_pose/README.md) | 6 | 114 | 114 / 0 |
 
 在 **image-maker 根目录** 运行。关键词按空格取交集，支持中文、英文、ID 和旧分类。可加 `--angle`、`--group`、`--limit`。JSON 返回的 `image` 和 `depth` 为绝对路径。
 
