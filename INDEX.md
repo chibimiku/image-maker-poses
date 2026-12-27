@@ -6,12 +6,12 @@
 
 ## 从主仓选动作
 
-全库 **434 对，4 类，59 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+全库 **443 对，4 类，60 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
 
 | 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
 | --- | --- | ---: | ---: | ---: |
 | [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 20 | 114 | 44 / 70 |
-| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 27 | 156 | 149 / 7 |
+| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 28 | 165 | 158 / 7 |
 | [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
 | [ballet_pose](ballet_pose/catalog.json) | 芭蕾训练、舞台足尖与双人托举、公开授权参考包 BP · [术语与素材出处](ballet_pose/README.md) | 6 | 114 | 114 / 0 |
 
@@ -55,7 +55,7 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `wall_hands_up` | 墙铐・双手上举 | 4 | [prison_hands_up_P001_front_seedream](bdsm_pose/image/prison_hands_up_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_hands_up_P001_front_seedream.webp) |
 | `wall_restraint` | 站立・墙铐 | 4 | [prison_wall_P001_front_nano](bdsm_pose/image/prison_wall_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_wall_P001_front_nano.webp) |
 
-## [bitch_pose](bitch_pose/catalog.json) · 27 组 / 156 对
+## [bitch_pose](bitch_pose/catalog.json) · 28 组 / 165 对
 
 | 分组 | 动作 | 对数 | 样例 |
 | --- | --- | ---: | --- |
@@ -86,6 +86,7 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `all_fours` | 俯撑与四肢着地 · 俯撑仰首、四肢着地 | 2 | [sexy_all_fours_P001](bitch_pose/image/sexy_all_fours_P001.png) · [深度](bitch_pose/depth/sexy_all_fours_P001.webp) |
 | `reclining` | 倚坐与坐姿 · 沙发斜倚、坐姿抬膝、抱头坐姿 | 3 | [sexy_reclining_P001](bitch_pose/image/sexy_reclining_P001.png) · [深度](bitch_pose/depth/sexy_reclining_P001.webp) |
 | `standing` | 站姿与互动 · 屈身倒酒、站姿回眸 | 2 | [sexy_standing_P001](bitch_pose/image/sexy_standing_P001.png) · [深度](bitch_pose/depth/sexy_standing_P001.webp) |
+| `cosplay` | 角色扮演・魅惑姿态 · 天使翼跪姿、护士装举针筒、抱玩偶跪姿、兔女郎侧卧、兔女郎跪姿回眸、偶像装持星杖、黑色水手服侧坐、蓝白泳装伸手、白色礼服持花回眸 | 9 | [bitch_cosplay_P001](bitch_pose/image/bitch_cosplay_P001.png) · [深度](bitch_pose/depth/bitch_cosplay_P001.webp) |
 
 ## [yuri_pose](yuri_pose/catalog.json) · 6 组 / 50 对
 
@@ -130,5 +131,6 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 - 2026-12-26 新增分类 `ballet_pose/`：X @renqifu（舞颜六色）34 张芭蕾动作参考（5 组：`barre` 把杆训练 8 / `pointe` 足尖与平衡 11 / `jump` 跳跃与腾空 3 / `extension` 控腿与地面 7 / `duo` 双人配合 5）走 `skills/pose-from-image`（单人默认模板、双人 `sheet_prompt_duo.md`、no-fallback）。Nano Banana 3 2K 34 对全部通过 QA（34/34，depth 白边 0、最小留白 ≥20px）。`RQ_P030` 换 0.5s 帧、`RQ_P033` 换 6.0s 帧并裁去镜中倒影；`RQ_P032` 已排除背景路人；`RQ_P015` 保留数字气球道具。工作区与复核记录 `data/20261225/pose-from-image/renqifu/`。
 - 2026-12-26 追加 `ballet_pose/`：对照现有 34 对查重后，从 X @azerarara（あぜら）收集的姿势参考中转换此前未覆盖的 7 个姿势：`pointe` 2（足尖交叉并腿双臂侧下、足尖站立双臂抱胸）、`extension` 2（斜坐高抬腿单手撑地、坐地体前屈触脚）、`duo` 3（双人对称举腿展臂、双人并立黑练功服、堂吉诃德双人对照站姿）。单人用默认模板，双人用 `sheet_prompt_duo.md`；Nano Banana 3 2K 7 对全部通过 QA（7/7）。工作区 `data/20261226/pose-from-image/azerarara-missing/`。
 - 2026-12-26 追加 `bitch_pose/m3030`：从 X @_m_3030sub 的 20 张黑红女仆局部写真中提取 7 个可读姿势并转白模 + depth：正面站立双手提裙、背身站立单手掀裙、侧身持苹果于胸前、低机位屈膝并腿低坐、俯拍床上双腿伸直、持苹果近唇（上半身近景）、单腿站立屈膝抬脚。源图多为局部裁切，使用工作区 `partial_prompt.md`（禁止补全画外身体、保持原裁切）；Nano Banana 3 2K 7 对，工作区 QA 7/7（depth 白边 0、最小留白 ≥17px）。工作区 `data/20261226/pose-from-image/m3030/`。
+- 2026-12-27 追加 `bitch_pose/cosplay`：用户附件 9 张 cosplay 姿态参考图（跪姿 / 侧卧 / 侧坐）走 `skills/pose-from-image`（`prepare → generate → split → qa → install`）新增 `cosplay` 分组 9 对（`bitch_cosplay_P001`–`P009`）；Nano Banana 3 2K 9 对全部通过 QA（9/9，depth 白边 0、最小留白 ≥21px）。原始图与中间产物在 `data/20261227/pose-from-image/bitch-cosplay/`。
 
 </details>
