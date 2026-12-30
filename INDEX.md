@@ -6,12 +6,12 @@
 
 ## 从主仓选动作
 
-全库 **450 对，4 类，60 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+全库 **459 对，4 类，61 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
 
 | 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
 | --- | --- | ---: | ---: | ---: |
 | [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 20 | 114 | 44 / 70 |
-| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 28 | 172 | 165 / 7 |
+| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 29 | 181 | 174 / 7 |
 | [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
 | [ballet_pose](ballet_pose/catalog.json) | 芭蕾训练、舞台足尖与双人托举、公开授权参考包 BP · [术语与素材出处](ballet_pose/README.md) | 6 | 114 | 114 / 0 |
 
@@ -55,7 +55,7 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `wall_hands_up` | 墙铐・双手上举 | 4 | [prison_hands_up_P001_front_seedream](bdsm_pose/image/prison_hands_up_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_hands_up_P001_front_seedream.webp) |
 | `wall_restraint` | 站立・墙铐 | 4 | [prison_wall_P001_front_nano](bdsm_pose/image/prison_wall_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_wall_P001_front_nano.webp) |
 
-## [bitch_pose](bitch_pose/catalog.json) · 28 组 / 172 对
+## [bitch_pose](bitch_pose/catalog.json) · 29 组 / 181 对
 
 | 分组 | 动作 | 对数 | 样例 |
 | --- | --- | ---: | --- |
@@ -87,6 +87,7 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `reclining` | 倚坐与坐姿 · 沙发斜倚、坐姿抬膝、抱头坐姿 | 3 | [sexy_reclining_P001](bitch_pose/image/sexy_reclining_P001.png) · [深度](bitch_pose/depth/sexy_reclining_P001.webp) |
 | `standing` | 站姿与互动 · 屈身倒酒、站姿回眸 | 2 | [sexy_standing_P001](bitch_pose/image/sexy_standing_P001.png) · [深度](bitch_pose/depth/sexy_standing_P001.webp) |
 | `cosplay` | 角色扮演・魅惑姿态 · 天使翼跪姿、护士装举针筒、抱玩偶跪姿、兔女郎侧卧、兔女郎跪姿回眸、偶像装持星杖、黑色水手服侧坐、蓝白泳装伸手、白色礼服持花回眸、扶手椅单腿高举、扶手椅斜躺举手、扶椅背俯身回眸、圣诞裙侧坐、红毯侧躺比耶、近景吐舌、床上侧卧撑枕 | 16 | [bitch_cosplay_P001](bitch_pose/image/bitch_cosplay_P001.png) · [深度](bitch_pose/depth/bitch_cosplay_P001.webp) |
+| `floor` | 地面跪坐与侧卧 · 后撑仰头、四点跪撑、扶后脑、侧坐、分膝跪坐、搭膝、前倾回首、蝴蝶坐、侧卧托头 | 9 | [bitch_floor_P001](bitch_pose/image/bitch_floor_P001.png) · [深度](bitch_pose/depth/bitch_floor_P001.webp) |
 
 ## [yuri_pose](yuri_pose/catalog.json) · 6 组 / 50 对
 
