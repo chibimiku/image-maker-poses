@@ -6,12 +6,12 @@
 
 ## 从主仓选动作
 
-全库 **459 对，4 类，60 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
+全库 **480 对，4 类，60 组**。每个 ID 对应同一姿势的 `image/<id>.png` 白模线稿和 `depth/<id>.webp` 相对深度图，均为 900×1200。深度图通常近亮远暗。先核对人物朝向、关节遮挡、支撑物与取景，再按任务选用。
 
 | 分类索引 | 内容 | 分组 | 对数 | Nano Banana 3 / Seedream |
 | --- | --- | ---: | ---: | ---: |
 | [bdsm_pose](bdsm_pose/catalog.json) | 成人绳缚、站跪礼仪、囚禁道具 · [术语与素材出处](bdsm_pose/README.md) | 20 | 114 | 44 / 70 |
-| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 28 | 181 | 174 / 7 |
+| [bitch_pose](bitch_pose/catalog.json) | 写真、手势、古风与性感姿势 | 28 | 202 | 194 / 8 |
 | [yuri_pose](yuri_pose/catalog.json) | 双人互动、依偎、拥抱 | 6 | 50 | 46 / 4 |
 | [ballet_pose](ballet_pose/catalog.json) | 芭蕾训练、舞台足尖与双人托举、公开授权参考包 BP · [术语与素材出处](ballet_pose/README.md) | 6 | 114 | 114 / 0 |
 
@@ -55,13 +55,13 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `wall_hands_up` | 墙铐・双手上举 | 4 | [prison_hands_up_P001_front_seedream](bdsm_pose/image/prison_hands_up_P001_front_seedream.png) · [深度](bdsm_pose/depth/prison_hands_up_P001_front_seedream.webp) |
 | `wall_restraint` | 站立・墙铐 | 4 | [prison_wall_P001_front_nano](bdsm_pose/image/prison_wall_P001_front_nano.png) · [深度](bdsm_pose/depth/prison_wall_P001_front_nano.webp) |
 
-## [bitch_pose](bitch_pose/catalog.json) · 28 组 / 181 对
+## [bitch_pose](bitch_pose/catalog.json) · 28 组 / 202 对
 
 | 分组 | 动作 | 对数 | 样例 |
 | --- | --- | ---: | --- |
 | `gesture` | 眼神与手势 | 5 | [bitch_gesture_P001](bitch_pose/image/bitch_gesture_P001.png) · [深度](bitch_pose/depth/bitch_gesture_P001.webp) |
 | `support` | 倚靠与站姿 | 5 | [bitch_support_P001](bitch_pose/image/bitch_support_P001.png) · [深度](bitch_pose/depth/bitch_support_P001.webp) |
-| `seated` | 坐姿与跪姿 · 侧坐歪头、支膝后撑、蝴蝶坐 | 8 | [bitch_seated_P001](bitch_pose/image/bitch_seated_P001.png) · [深度](bitch_pose/depth/bitch_seated_P001.webp) |
+| `seated` | 坐姿与跪姿 · 侧坐歪头、支膝后撑、蝴蝶坐、高凳交腿与悬腿、收膝交踝、坐地斜举腿、侧坐握足、坐地架椅、池沿后撑、盘腿前指、箱坐抱膝 | 18 | [bitch_seated_P001](bitch_pose/image/bitch_seated_P001.png) · [深度](bitch_pose/depth/bitch_seated_P001.webp) |
 | `street` | 街景与背影 | 3 | [bitch_street_P001](bitch_pose/image/bitch_street_P001.png) · [深度](bitch_pose/depth/bitch_street_P001.webp) |
 | `wb-weather` | 雨雪街景 | 3 | [bitch_wb_weather_P001](bitch_pose/image/bitch_wb_weather_P001.png) · [深度](bitch_pose/depth/bitch_wb_weather_P001.webp) |
 | `wb-objects` | 道具与镜头互动 | 7 | [bitch_wb_objects_P001](bitch_pose/image/bitch_wb_objects_P001.png) · [深度](bitch_pose/depth/bitch_wb_objects_P001.webp) |
@@ -82,11 +82,11 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 | `wb-els-1212` | 金装酒吧・亚里沙 | 7 | [bitch_wb_els_1212_P001](bitch_pose/image/bitch_wb_els_1212_P001.png) · [深度](bitch_pose/depth/bitch_wb_els_1212_P001.webp) |
 | `wb-yizai-1212` | 精灵卧室・金狮 | 5 | [bitch_wb_yizai_1212_P001](bitch_pose/image/bitch_wb_yizai_1212_P001.png) · [深度](bitch_pose/depth/bitch_wb_yizai_1212_P001.webp) |
 | `m3030` | 黑红女仆・局部写真 · 正面提裙、背身掀裙、屈膝并腿、床上伸腿、持苹果近唇、侧身持果、单腿屈膝抬脚 | 7 | [bitch_m3030_P001](bitch_pose/image/bitch_m3030_P001.png) · [深度](bitch_pose/depth/bitch_m3030_P001.webp) |
-| `kneeling` | 跪姿与回眸 · 单膝跪姿、后撑仰头、扶后脑、分膝跪坐 | 6 | [sexy_kneeling_P001](bitch_pose/image/sexy_kneeling_P001.png) · [深度](bitch_pose/depth/sexy_kneeling_P001.webp) |
+| `kneeling` | 跪姿与回眸 · 单膝跪姿、后撑仰头、扶后脑、分膝跪坐、并膝单手前撑、侧伸腿后撑、低身跨步撑地 | 9 | [sexy_kneeling_P001](bitch_pose/image/sexy_kneeling_P001.png) · [深度](bitch_pose/depth/sexy_kneeling_P001.webp) |
 | `all_fours` | 俯撑与四肢着地 · 俯撑仰首、四点跪撑、前倾回首 | 4 | [sexy_all_fours_P001](bitch_pose/image/sexy_all_fours_P001.png) · [深度](bitch_pose/depth/sexy_all_fours_P001.webp) |
-| `reclining` | 倚坐与坐姿 · 沙发斜倚、坐姿抬膝、抱头坐姿、侧卧托头 | 4 | [sexy_reclining_P001](bitch_pose/image/sexy_reclining_P001.png) · [深度](bitch_pose/depth/sexy_reclining_P001.webp) |
-| `standing` | 站姿与互动 · 屈身倒酒、站姿回眸 | 2 | [sexy_standing_P001](bitch_pose/image/sexy_standing_P001.png) · [深度](bitch_pose/depth/sexy_standing_P001.webp) |
-| `cosplay` | 角色扮演・魅惑姿态 · 天使翼跪姿、护士装举针筒、抱玩偶跪姿、兔女郎侧卧、兔女郎跪姿回眸、偶像装持星杖、黑色水手服侧坐、蓝白泳装伸手、白色礼服持花回眸、扶手椅单腿高举、扶手椅斜躺举手、扶椅背俯身回眸、圣诞裙侧坐、红毯侧躺比耶、近景吐舌、床上侧卧撑枕 | 16 | [bitch_cosplay_P001](bitch_pose/image/bitch_cosplay_P001.png) · [深度](bitch_pose/depth/bitch_cosplay_P001.webp) |
+| `reclining` | 倚坐与坐姿 · 沙发斜倚、坐姿抬膝、抱头坐姿、侧卧托头、斜倚举腿、俯卧椅面、躺椅收膝 | 7 | [sexy_reclining_P001](bitch_pose/image/sexy_reclining_P001.png) · [深度](bitch_pose/depth/sexy_reclining_P001.webp) |
+| `standing` | 站姿与互动 · 屈身倒酒、站姿回眸、交叉站立提裙、背身扶栏、单肘搭墙、提膝平衡 | 6 | [sexy_standing_P001](bitch_pose/image/sexy_standing_P001.png) · [深度](bitch_pose/depth/sexy_standing_P001.webp) |
+| `cosplay` | 角色扮演・魅惑姿态 · 天使翼跪姿、护士装举针筒、抱玩偶跪姿、兔女郎侧卧、兔女郎跪姿回眸、偶像装持星杖、黑色水手服侧坐、蓝白泳装伸手、白色礼服持花回眸、扶手椅单腿高举、扶手椅斜躺举手、扶椅背俯身回眸、圣诞裙侧坐、红毯侧躺比耶、近景吐舌、床上侧卧撑枕、沙发分腿举臂扶额 | 17 | [bitch_cosplay_P001](bitch_pose/image/bitch_cosplay_P001.png) · [深度](bitch_pose/depth/bitch_cosplay_P001.webp) |
 
 ## [yuri_pose](yuri_pose/catalog.json) · 6 组 / 50 对
 
@@ -133,5 +133,6 @@ python -X utf8 tools/ref_query.py poses --category yuri_pose --group embrace
 - 2026-12-26 追加 `bitch_pose/m3030`：从 X @_m_3030sub 的 20 张黑红女仆局部写真中提取 7 个可读姿势并转白模 + depth：正面站立双手提裙、背身站立单手掀裙、侧身持苹果于胸前、低机位屈膝并腿低坐、俯拍床上双腿伸直、持苹果近唇（上半身近景）、单腿站立屈膝抬脚。源图多为局部裁切，使用工作区 `partial_prompt.md`（禁止补全画外身体、保持原裁切）；Nano Banana 3 2K 7 对，工作区 QA 7/7（depth 白边 0、最小留白 ≥17px）。工作区 `data/20261226/pose-from-image/m3030/`。
 - 2026-12-27 追加 `bitch_pose/cosplay`：用户附件 9 张 cosplay 姿态参考图（跪姿 / 侧卧 / 侧坐）走 `skills/pose-from-image`（`prepare → generate → split → qa → install`）新增 `cosplay` 分组 9 对（`bitch_cosplay_P001`–`P009`）；Nano Banana 3 2K 9 对全部通过 QA（9/9，depth 白边 0、最小留白 ≥21px）。原始图与中间产物在 `data/20261227/pose-from-image/bitch-cosplay/`。
 - 2026-12-27 追加 `bitch_pose/cosplay` 第二批：用户附件 7 张 cosplay 姿态参考图（圣诞 / 扶手椅 / 床侧卧）走同一流程新增 7 对（`bitch_cosplay_P010`–`P016`），Nano Banana 3 2K 7 对全部通过 QA（7/7，depth 白边 0、最小留白 ≥18px）。工作区 `data/20261227/pose-from-image/bitch-cosplay-2/`。
+- 2026-12-28 追加 `bitch_pose/cosplay`：用户附件 1 张红丝绒沙发斜倚姿势参考（一手高举过头、一手扶额、双腿大幅外开）走 `skills/pose-from-image` 局部裁切模板新增 `bitch_cosplay_P017`（沙发分腿举臂｜一手扶额；举顶前臂保留截断，下方腿脚由线稿补全为折叠轮廓）；Nano Banana 3 未通过后由 Seedream 兜底，重新切分后 QA 1/1 通过（depth 白边 0、边缘均值 45、最小留白 45px，padded_scale 0.90）。工作区 `data/20261228/pose-from-image/bitch-cosplay-3/`。
 
 </details>
